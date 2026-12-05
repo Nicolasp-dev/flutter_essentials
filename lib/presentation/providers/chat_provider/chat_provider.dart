@@ -1,15 +1,24 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_essentials/config/get_yes_no_answer.dart';
 import 'package:flutter_essentials/domain/entities/message.dart';
+import 'package:flutter_essentials/domain/repositories/chat_repository.dart';
 
 class ChatProvider extends ChangeNotifier {
   final ScrollController chatScrollController = ScrollController();
-  final GetYesNoAnswer getYesNoAnswer = GetYesNoAnswer();
+  final ChatRepository chatRepository;
+
+  ChatProvider({
+    required this.chatRepository
+  });
+
+  @override
+  void dispose() {
+    chatScrollController.dispose();
+    super.dispose();
+  }
 
   List<Message> messages = [
     Message(text: 'Hello!', origin: Origin.external),
-    Message(text: 'How are you?', origin: Origin.external),
-    Message(text: 'Ey Ey Ey!!', origin: Origin.local)
+    Message(text: 'Ask me a question?', origin: Origin.external)
   ];
 
   Future<void> sendMessage(String text) async {
@@ -27,7 +36,7 @@ class ChatProvider extends ChangeNotifier {
   }
 
   Future<void> externalMessage() async {
-    final externalMessage = await getYesNoAnswer.getAnswer();
+    final externalMessage = await chatRepository.getAnswer();
     messages.add(externalMessage);
 
     notifyListeners();

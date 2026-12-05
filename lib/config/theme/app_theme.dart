@@ -10,7 +10,6 @@ const List<Color> _colorThemes = [
 ];
 
 class AppTheme {
-
   final int selectedColor;
 
   AppTheme({
@@ -20,6 +19,7 @@ class AppTheme {
   ThemeData theme() {
     return ThemeData(
       useMaterial3: true,
+      brightness: Brightness.dark,
       colorSchemeSeed: _colorThemes[selectedColor],
     );
   }
