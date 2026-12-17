@@ -13,9 +13,9 @@ class LocalVideoDatasourceImpl implements VideoPostDatasource {
   Future<List<VideoPost>> getTrendingVideosByPage(int page) async {
     await Future.delayed(const Duration(seconds: 2));
 
-    final List<VideoPost> newVideos = videoPosts.map(
-      (video) => LocalVideoModel.fromJsonMap(video).toVideoPostEntity()
-    ).toList();
+    final List<VideoPost> newVideos = videoPosts
+        .map((video) => LocalVideoModel.fromJsonMap(video).toVideoPostEntity())
+        .toList();
 
     return newVideos;
   }

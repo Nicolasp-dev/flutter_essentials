@@ -4,19 +4,17 @@ import 'package:flutter_essentials/domain/repositories/video_post_repository.dar
 
 class DiscoverProvider extends ChangeNotifier {
   final VideoPostRepository videoPostRepository;
-  
+
   bool initialLoading = true;
   List<VideoPost> videos = [];
 
-  DiscoverProvider({
-    required this.videoPostRepository
-  });
+  DiscoverProvider({required this.videoPostRepository});
 
   Future<void> loadNextPage() async {
     final newVideos = await videoPostRepository.getTrendingVideosByPage(1);
 
     videos.addAll(newVideos);
-    initialLoading = false; 
+    initialLoading = false;
     notifyListeners();
   }
 }

@@ -98,7 +98,7 @@ class _EndTutorialButton extends StatelessWidget {
 
 class _Slide extends StatelessWidget {
   final SlideInfo slide;
-  
+
   const _Slide(this.slide);
 
   @override

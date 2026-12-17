@@ -46,9 +46,9 @@ class ChatScreen extends StatelessWidget {
 class _ChatView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-   final chatProvider = context.watch<ChatProvider>();
-   
-    return  SafeArea(
+    final chatProvider = context.watch<ChatProvider>();
+
+    return SafeArea(
       child: Padding(
         padding: const EdgeInsets.only(top: 10, left: 10, right: 10),
         child: Column(
@@ -64,9 +64,7 @@ class _ChatView extends StatelessWidget {
                 },
               ),
             ),
-            MessageFieldBox(
-              onValue: chatProvider.sendMessage
-            )
+            MessageFieldBox(onValue: chatProvider.sendMessage),
           ],
         ),
       ),

@@ -5,9 +5,7 @@ import 'package:flutter_essentials/domain/repositories/video_post_repository.dar
 class VideoPostRepositoryImpl implements VideoPostRepository {
   final VideoPostDatasource videoPostDatasource;
 
-  VideoPostRepositoryImpl({
-    required this.videoPostDatasource
-  });
+  VideoPostRepositoryImpl({required this.videoPostDatasource});
 
   @override
   Future<List<VideoPost>> getFavoriteVideosByPage(String userId) {

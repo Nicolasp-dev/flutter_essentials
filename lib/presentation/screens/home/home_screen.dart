@@ -9,9 +9,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Flutter + Material theme'),
-      ),
+      appBar: AppBar(title: const Text('Flutter + Material theme')),
       body: _HomeView(),
     );
   }
@@ -22,12 +20,11 @@ class _HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return ListView.builder(
       itemCount: appMenuItems.length,
       itemBuilder: (context, i) {
-        final item = appMenuItems[i]; 
-        
+        final item = appMenuItems[i];
+
         return _CustomListTile(item: item);
       },
     );
@@ -37,16 +34,14 @@ class _HomeView extends StatelessWidget {
 class _CustomListTile extends StatelessWidget {
   final MenuItem item;
 
-  const _CustomListTile({
-    required this.item,
-  });
+  const _CustomListTile({required this.item});
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
 
     return ListTile(
-      leading: Icon(item.icon, color: colors.primary,),
+      leading: Icon(item.icon, color: colors.primary),
       trailing: Icon(Icons.arrow_forward_ios_rounded, color: colors.primary),
       title: Text(item.title),
       subtitle: Text(item.subTitle),

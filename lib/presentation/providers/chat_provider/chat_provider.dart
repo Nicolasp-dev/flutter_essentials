@@ -6,9 +6,7 @@ class ChatProvider extends ChangeNotifier {
   final ScrollController chatScrollController = ScrollController();
   final ChatRepository chatRepository;
 
-  ChatProvider({
-    required this.chatRepository
-  });
+  ChatProvider({required this.chatRepository});
 
   @override
   void dispose() {
@@ -18,7 +16,7 @@ class ChatProvider extends ChangeNotifier {
 
   List<Message> messages = [
     Message(text: 'Hello!', origin: Origin.external),
-    Message(text: 'Ask me a question?', origin: Origin.external)
+    Message(text: 'Ask me a question?', origin: Origin.external),
   ];
 
   Future<void> sendMessage(String text) async {
@@ -49,7 +47,7 @@ class ChatProvider extends ChangeNotifier {
     chatScrollController.animateTo(
       chatScrollController.position.maxScrollExtent,
       duration: const Duration(milliseconds: 300),
-      curve: Curves.easeOut
+      curve: Curves.easeOut,
     );
   }
 }

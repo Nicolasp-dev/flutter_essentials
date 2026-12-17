@@ -10,7 +10,9 @@ class BubbleMessage extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final isExternal = message.origin == Origin.external;
-    final crossAxisAlignment = isExternal ? CrossAxisAlignment.start : CrossAxisAlignment.end;
+    final crossAxisAlignment = isExternal
+        ? CrossAxisAlignment.start
+        : CrossAxisAlignment.end;
     final color = isExternal ? colors.secondary : colors.primary;
 
     return Column(
@@ -30,12 +32,13 @@ class BubbleMessage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 10),
-        if (message.imageUrl != null) Column(
-          children: [
-            _ImageBubble(message.imageUrl as String),
-            const SizedBox(height: 10)
-          ],
-        ),
+        if (message.imageUrl != null)
+          Column(
+            children: [
+              _ImageBubble(message.imageUrl as String),
+              const SizedBox(height: 10),
+            ],
+          ),
       ],
     );
   }
@@ -63,7 +66,7 @@ class _ImageBubble extends StatelessWidget {
           return Container(
             width: size.width * 0.7,
             height: 150,
-            padding: const EdgeInsets.symmetric( horizontal: 10, vertical: 5),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             child: const Text('loading message'),
           );
         },

@@ -18,7 +18,7 @@ class VideoButtons extends StatelessWidget {
           iconData: Icons.favorite,
         ),
         const SizedBox(height: 10),
-         _CustomItemButton(
+        _CustomItemButton(
           value: video.likes,
           iconData: Icons.remove_red_eye_outlined,
         ),
@@ -30,8 +30,8 @@ class VideoButtons extends StatelessWidget {
             value: 0,
             iconData: Icons.play_circle_outlined,
           ),
-        )
-      ]
+        ),
+      ],
     );
   }
 }
@@ -45,7 +45,7 @@ class _CustomItemButton extends StatelessWidget {
     required this.value,
     required this.iconData,
     iconColor,
-  }): color = iconColor ?? Colors.white;
+  }) : color = iconColor ?? Colors.white;
 
   @override
   Widget build(BuildContext context) {
@@ -55,8 +55,7 @@ class _CustomItemButton extends StatelessWidget {
           onPressed: () {},
           icon: Icon(iconData, color: color, size: 30),
         ),
-        if (value> 0)
-        Text(HumanFormats.readableNumber(value.toDouble())),
+        if (value > 0) Text(HumanFormats.readableNumber(value.toDouble())),
       ],
     );
   }

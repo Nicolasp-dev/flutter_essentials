@@ -15,7 +15,6 @@ class MessageFieldBox extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
     );
 
-
     final inputDecoration = InputDecoration(
       hintText: 'Your Message',
       enabledBorder: outlineInputBorder,

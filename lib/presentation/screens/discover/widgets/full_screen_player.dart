@@ -5,7 +5,7 @@ import 'package:video_player/video_player.dart';
 class FullScreenPlayer extends StatefulWidget {
   final String videoUrl;
   final String caption;
-  
+
   const FullScreenPlayer({
     super.key,
     required this.videoUrl,
@@ -43,8 +43,8 @@ class _FullScreenPlayerState extends State<FullScreenPlayer> {
     return FutureBuilder(
       future: controller.initialize(),
       builder: (context, snapshot) {
-        if ( snapshot.connectionState != ConnectionState.done) {
-          return const Center( child: CircularProgressIndicator(strokeWidth: 2));
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const Center(child: CircularProgressIndicator(strokeWidth: 2));
         }
 
         return GestureDetector(
@@ -66,18 +66,14 @@ class _FullScreenPlayerState extends State<FullScreenPlayer> {
                   left: 20,
                   child: SizedBox(
                     width: size.width * 0.6,
-                    child: Text(
-                      widget.caption,
-                      maxLines: 2,
-                      style: titleStyle,
-                    ),
-                  )
-                )
+                    child: Text(widget.caption, maxLines: 2, style: titleStyle),
+                  ),
+                ),
               ],
-            )
+            ),
           ),
         );
-      }
+      },
     );
   }
 }

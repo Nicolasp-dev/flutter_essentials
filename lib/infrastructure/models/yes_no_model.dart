@@ -19,9 +19,6 @@ class YesNoModel {
     "image": image,
   };
 
-  Message toMessageEntity() => Message(
-    origin: Origin.external,
-    text: answer,
-    imageUrl: image
-  );
+  Message toMessageEntity() =>
+      Message(origin: Origin.external, text: answer, imageUrl: image);
 }

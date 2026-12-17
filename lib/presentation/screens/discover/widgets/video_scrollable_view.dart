@@ -29,8 +29,8 @@ class VideoScrollableView extends StatelessWidget {
             Positioned(
               bottom: 40,
               right: 20,
-              child: VideoButtons(video: videoPost)
-            )
+              child: VideoButtons(video: videoPost),
+            ),
           ],
         );
       },

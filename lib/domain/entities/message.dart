@@ -5,9 +5,5 @@ class Message {
   final String? imageUrl;
   final Origin origin;
 
-  Message({
-    required this.text,
-    required this.origin,
-    this.imageUrl
-  });
+  Message({required this.text, required this.origin, this.imageUrl});
 }

@@ -1,6 +1,6 @@
 import 'dart:math' show Random;
-import 'package:flutter/material.dart';
 
+import 'package:flutter/material.dart';
 
 const int _minSize = 120;
 const int _maxSize = 420;
