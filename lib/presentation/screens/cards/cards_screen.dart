@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_essentials/config/helpers/picsum_images.dart';
 
 const cards = <Map<String, dynamic>>[
   {'elevation': 0.0, 'label': 'Elevation 0'},
@@ -45,7 +46,7 @@ class _CardsView extends StatelessWidget {
             (card) =>
                 _CardType4(label: card['label'], elevation: card['elevation']),
           ),
-          const SizedBox(height: 50)
+          const SizedBox(height: 50),
         ],
       ),
     );
@@ -147,15 +148,13 @@ class _CardType4 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = Theme.of(context).colorScheme;
-
     return Card(
       clipBehavior: Clip.hardEdge,
       elevation: elevation,
       child: Stack(
         children: [
           Image.network(
-            'https://picsum.photos/id/${elevation.toInt()}/600/350',
+            PicsumImages.byId(elevation.toInt(), width: 600, height: 350),
             height: 350,
             fit: BoxFit.cover,
           ),
@@ -164,7 +163,9 @@ class _CardType4 extends StatelessWidget {
             child: Container(
               decoration: const BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.only(bottomLeft: Radius.circular(20))
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(20),
+                ),
               ),
               child: IconButton(
                 icon: const Icon(Icons.more_vert_outlined),
