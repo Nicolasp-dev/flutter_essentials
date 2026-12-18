@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_essentials/config/router/app_routes.dart';
 
 class MenuItem {
   final String title;
@@ -18,49 +19,49 @@ const List<MenuItem> appMenuItems = [
   MenuItem(
     title: 'Botones',
     subTitle: 'Varios botoones en Flutter',
-    link: '/buttons',
+    link: AppRoutes.buttons,
     icon: Icons.smart_button_outlined,
   ),
   MenuItem(
     title: 'Tarjetas',
     subTitle: 'Un Contenedor estilizado',
-    link: '/cards',
+    link: AppRoutes.cards,
     icon: Icons.credit_card,
   ),
   MenuItem(
     title: 'ProgressIndicators',
     subTitle: 'Generales y controlados',
-    link: '/progress',
+    link: AppRoutes.progress,
     icon: Icons.refresh_rounded,
   ),
   MenuItem(
     title: 'Snackbars & Dialogs',
     subTitle: 'Indicadores en pantalla',
-    link: '/snackbar',
+    link: AppRoutes.snackbar,
     icon: Icons.info_outline,
   ),
   MenuItem(
     title: 'Animated Container',
     subTitle: 'Statefull widget',
-    link: '/animated',
+    link: AppRoutes.animated,
     icon: Icons.check_box_outline_blank_rounded,
   ),
   MenuItem(
     title: 'UI Controls',
     subTitle: 'Una serie de controles',
-    link: '/ui-controls',
+    link: AppRoutes.uiControls,
     icon: Icons.car_rental_outlined,
   ),
   MenuItem(
     title: 'App Introduction',
     subTitle: 'Tutorial',
-    link: '/tutorial',
+    link: AppRoutes.tutorial,
     icon: Icons.accessible_rounded,
   ),
   MenuItem(
     title: 'Infinite Scroll',
     subTitle: 'Infinite Scroll',
-    link: '/infinite-scroll',
+    link: AppRoutes.infiniteScroll,
     icon: Icons.list_alt_rounded,
   ),
 ];

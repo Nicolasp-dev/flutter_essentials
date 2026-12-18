@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 class ButtonsScreen extends StatelessWidget {
   const ButtonsScreen({super.key});
 
+  static const name = 'buttons_screen';
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

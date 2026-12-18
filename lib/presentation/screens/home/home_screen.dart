@@ -1,16 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_essentials/config/menu/menu_items.dart';
-import 'package:flutter_essentials/presentation/screens/buttons/buttons_screen.dart';
+import 'package:flutter_essentials/presentation/widgets/drawers/side_menu.dart';
 import 'package:go_router/go_router.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
+  static const name = 'home_screen';
+
   @override
   Widget build(BuildContext context) {
+    final scaffoldKey = GlobalKey<ScaffoldState>();
+  
     return Scaffold(
+      key: scaffoldKey,
       appBar: AppBar(title: const Text('Flutter + Material theme')),
-      body: _HomeView(),
+      body: const _HomeView(),
+      drawer: SideMenu(scaffoldKey: scaffoldKey,)
     );
   }
 }

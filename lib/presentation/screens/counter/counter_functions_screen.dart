@@ -5,6 +5,8 @@ enum CounterAction { increment, decrement, restart }
 class CounterFunctionsScreen extends StatefulWidget {
   const CounterFunctionsScreen({super.key});
 
+  static const name = 'counter_screen_name';
+
   @override
   State<CounterFunctionsScreen> createState() => _CounterFunctionsScreenState();
 }

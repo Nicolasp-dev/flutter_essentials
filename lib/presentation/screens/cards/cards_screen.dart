@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_essentials/config/helpers/picsum_images.dart';
 
-const _elevations = [0.0, 1.0, 2.0, 3.0, 4.0, 5.0];
+const List<double> _elevations = [0.0, 1.0, 2.0, 3.0, 4.0, 5.0];
+const double _cardHeight = 350;
 
 class CardsScreen extends StatelessWidget {
   const CardsScreen({super.key});
+
+  static const name = 'cards_screen';
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +52,7 @@ class _CardType1 extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       elevation: elevation,
-      child: _CardContent(label: 'Elevation ${elevation.toInt()}'),
+      child: _CardContent(elevation: elevation),
     );
   }
 }
@@ -69,7 +72,7 @@ class _CardType2 extends StatelessWidget {
         side: BorderSide(color: color.outline),
       ),
       elevation: elevation,
-      child: _CardContent(label: 'Elevation ${elevation.toInt()}'),
+      child: _CardContent(elevation: elevation),
     );
   }
 }
@@ -86,7 +89,7 @@ class _CardType3 extends StatelessWidget {
     return Card(
       color: color.surface,
       elevation: elevation,
-      child: _CardContent(label: 'Elevation ${elevation.toInt()}'),
+      child: _CardContent(elevation: elevation),
     );
   }
 }
@@ -107,10 +110,14 @@ class _CardType4 extends StatelessWidget {
         children: [
           Image.network(
             PicsumImages.byId(imageId, width: 600, height: 350),
-            height: 350,
+            height: _cardHeight,
             fit: BoxFit.cover,
             errorBuilder: (_, _, _) {
-              return const Icon(Icons.error_outline_sharp);
+              return const SizedBox(
+                width: double.infinity,
+                height: _cardHeight,
+                child: Icon(Icons.broken_image_outlined),
+              );
             },
           ),
           Align(
@@ -135,9 +142,9 @@ class _CardType4 extends StatelessWidget {
 }
 
 class _CardContent extends StatelessWidget {
-  const _CardContent({required this.label});
+  const _CardContent({required this.elevation});
 
-  final String label;
+  final double elevation;
 
   @override
   Widget build(BuildContext context) {
@@ -149,7 +156,10 @@ class _CardContent extends StatelessWidget {
             alignment: Alignment.topRight,
             child: Icon(Icons.more_vert_outlined),
           ),
-          Align(alignment: Alignment.bottomLeft, child: Text(label)),
+          Align(
+            alignment: Alignment.bottomLeft,
+            child: Text('Elevation ${elevation.toInt()}'),
+          ),
         ],
       ),
     );
