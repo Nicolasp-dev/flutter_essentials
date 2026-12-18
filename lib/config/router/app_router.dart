@@ -1,21 +1,44 @@
-
 import 'package:go_router/go_router.dart';
 
 import '../../presentation/screens/screens.dart';
 
 final appRouter = GoRouter(
-  routes:[
-    GoRoute(
-      path: '/',
-      builder:(context, state) => const HomeScreen(),
-    ),
+  routes: [
+    GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
     GoRoute(
       path: '/buttons',
       builder: (context, state) => const ButtonsScreen(),
     ),
+    GoRoute(path: '/cards', builder: (context, state) => const CardsScreen()),
     GoRoute(
-      path: '/cards',
-      builder: (context, state) => const CardsScreen(),
-    )
-  ]
+      path: '/progress',
+      name: ProgressScreen.name,
+      builder: (context, state) => const ProgressScreen(),
+    ),
+    GoRoute(
+      path: '/snackbar',
+      name: SnackbarScreen.name,
+      builder: (context, state) => const SnackbarScreen(),
+    ),
+    GoRoute(
+      path: '/animated',
+      name: AnimatedScreen.name,
+      builder: (context, state) => const AnimatedScreen(),
+    ),
+    GoRoute(
+      path: '/ui-controls',
+      name: UiControlsScreen.name,
+      builder: (context, state) => const UiControlsScreen(),
+    ),
+    GoRoute(
+      path: '/tutorial',
+      name: AppTutorialScreen.name,
+      builder: (context, state) => const AppTutorialScreen(),
+    ),
+    GoRoute(
+      path: '/infinite-scroll',
+      name: InfiniteScrollScreen.name,
+      builder: (context, state) => const InfiniteScrollScreen(),
+    ),
+  ],
 );

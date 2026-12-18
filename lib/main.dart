@@ -19,16 +19,16 @@ class MyApp extends StatelessWidget {
   );
 
   final chatRepositoryImpl = ChatRepositoryImpl(
-    chatDatasource: YesNoApiDatasourceImpl()
+    chatDatasource: YesNoApiDatasourceImpl(),
   );
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => ChatProvider(
-          chatRepository: chatRepositoryImpl
-        )),
+        ChangeNotifierProvider(
+          create: (_) => ChatProvider(chatRepository: chatRepositoryImpl),
+        ),
         ChangeNotifierProvider(
           lazy: false,
           create: (_) =>
@@ -40,7 +40,7 @@ class MyApp extends StatelessWidget {
         routerConfig: appRouter,
         title: 'Flutter Essentials',
         debugShowCheckedModeBanner: false,
-        theme: AppTheme(selectedColor: 3).theme(),
+        theme: AppTheme(selectedColor: 1).theme(),
       ),
     );
   }
