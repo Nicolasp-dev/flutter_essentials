@@ -1,3 +1,5 @@
+export 'package:flutter_essentials/presentation/screens/theme_changer/theme_changer_screen.dart';
+export 'package:flutter_essentials/presentation/screens/counter/counter_screen.dart';
 export 'package:flutter_essentials/presentation/screens/animated/animated_screen.dart';
 export 'package:flutter_essentials/presentation/screens/app_tutorial/app_tutorial_screen.dart';
 export 'package:flutter_essentials/presentation/screens/infinite_scroll/infinite_scroll_screen.dart';

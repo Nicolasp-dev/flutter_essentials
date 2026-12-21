@@ -8,4 +8,6 @@ abstract final class AppRoutes {
   static const uiControls = '/ui-controls';
   static const tutorial = '/tutorial';
   static const infiniteScroll = '/infinite-scroll';
+  static const counter = '/counter_screen';
+  static const themeChanger = '/theme-changer';
 }

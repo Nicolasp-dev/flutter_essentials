@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_essentials/config/menu/menu_items.dart';
-import 'package:flutter_essentials/presentation/widgets/drawers/side_menu.dart';
+import 'package:flutter_essentials/presentation/screens/home/widgets/drawers/side_menu.dart';
 import 'package:go_router/go_router.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -11,12 +11,12 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scaffoldKey = GlobalKey<ScaffoldState>();
-  
+
     return Scaffold(
       key: scaffoldKey,
       appBar: AppBar(title: const Text('Flutter + Material theme')),
       body: const _HomeView(),
-      drawer: SideMenu(scaffoldKey: scaffoldKey,)
+      drawer: SideMenu(scaffoldKey: scaffoldKey),
     );
   }
 }
@@ -50,7 +50,7 @@ class _CustomListTile extends StatelessWidget {
       leading: Icon(item.icon, color: colors.primary),
       trailing: Icon(Icons.arrow_forward_ios_rounded, color: colors.primary),
       title: Text(item.title),
-      subtitle: Text(item.subTitle),
+      subtitle: Text(item.subtitle),
       onTap: () {
         context.push(item.link);
       },

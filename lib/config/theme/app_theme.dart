@@ -2,27 +2,36 @@ import 'package:flutter/material.dart';
 
 const Color _customColor = Color(0xFF5C11D4);
 
-const List<Color> _colorThemes = [
+const List<Color> colorThemes = [
   _customColor,
   Colors.blue,
   Colors.teal,
   Colors.orange,
+  Colors.red,
+  Colors.brown,
 ];
 
 class AppTheme {
   final int selectedColor;
+  final bool isDarkMode;
 
-  AppTheme({this.selectedColor = 0})
+  AppTheme({this.selectedColor = 0, this.isDarkMode = false})
     : assert(
-        selectedColor >= 0 && selectedColor <= _colorThemes.length - 1,
-        'Colors must be between 0 and ${_colorThemes.length}',
+        selectedColor >= 0 && selectedColor < colorThemes.length,
+        'Colors must be between 0 and ${colorThemes.length - 1}',
       );
 
   ThemeData theme() {
     return ThemeData(
       useMaterial3: true,
-      colorSchemeSeed: _colorThemes[selectedColor],
+      brightness: isDarkMode ? Brightness.dark : Brightness.light,
+      colorSchemeSeed: colorThemes[selectedColor],
       appBarTheme: const AppBarTheme(centerTitle: false),
     );
   }
+
+  AppTheme copyWith({int? selectedColor, bool? isDarkMode}) => AppTheme(
+    selectedColor: selectedColor ?? this.selectedColor,
+    isDarkMode: isDarkMode ?? this.isDarkMode,
+  );
 }
